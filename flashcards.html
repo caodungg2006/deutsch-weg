@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcard từ vựng – Deutsch Weg</title>
+<meta name="description" content="Hơn 350 từ vựng tiếng Đức A1–B1 theo chủ đề: danh từ der/die/das, động từ, tính từ, có nghĩa tiếng Việt, ví dụ và phát âm.">
+<script>try{var t=localStorage.getItem('dl_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="flash">
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b></i>Deutsch Weg</a>
+  <nav class="links" id="links" aria-label="Chính">
+    <a href="index.html">Trang chủ</a><a href="flashcards.html" aria-current="page">Từ vựng</a><a href="quiz.html">Luyện tập</a><a href="grammar.html">Ngữ pháp</a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn" id="theme" aria-label="Đổi giao diện">☾</button>
+    <button class="icon-btn menu-btn" id="menu" aria-label="Mở menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</div></header>
+<main id="main">
+<section class="phero" data-bg="Wort"><div class="wrap">
+  <p class="eyebrow">Từ vựng A1 – B1</p>
+  <h1>Học từ theo <em>chủ đề</em>, nhớ theo giống.</h1>
+  <p>Danh từ, động từ và tính từ kèm ví dụ có dịch. Lật thẻ để học hoặc chuyển sang danh sách để tra nhanh.</p>
+  <div class="flagline" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-total">0</b><span>từ trong kho</span></div>
+    <div class="kpi"><b id="k-known">0</b><span>từ đã thuộc</span></div>
+    <div class="kpi"><b id="k-shown">0</b><span>từ đang lọc</span></div>
+    <div class="kpi"><b id="k-streak">0</b><span>ngày liên tiếp</span></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Chế độ xem">
+      <button data-view="cards" aria-pressed="true">Thẻ</button><button data-view="list" aria-pressed="false">Danh sách</button>
+    </div>
+    <div class="seg" role="group" aria-label="Trình độ" id="lvls">
+      <button data-v="all" aria-pressed="true">Tất cả</button><button data-v="A1" aria-pressed="false">A1</button><button data-v="A2" aria-pressed="false">A2</button><button data-v="B1" aria-pressed="false">B1</button>
+    </div>
+    <select class="field" id="type" aria-label="Loại từ">
+      <option value="all">Mọi loại từ</option><option value="der">der (giống đực)</option><option value="die">die (giống cái)</option><option value="das">das (giống trung)</option><option value="v">Động từ</option><option value="adj">Tính từ</option>
+    </select>
+    <select class="field" id="topic" aria-label="Chủ đề"></select>
+    <input class="field search" id="q" type="search" placeholder="Tìm từ Đức hoặc nghĩa Việt…" aria-label="Tìm từ">
+    <label class="switch"><input type="checkbox" id="hide"> Ẩn từ đã thuộc</label>
+  </div>
+
+  <div id="v-cards" class="layout2">
+    <div class="deck">
+      <div class="scene">
+        <button class="fcard" id="card" aria-label="Thẻ từ vựng, nhấn để lật">
+          <span class="face front">
+            <span class="lvl-badge" id="f-lvl"></span>
+            <span class="art" id="f-art"></span>
+            <span class="word" id="f-word"></span>
+            <span class="known-mark" id="mark"></span>
+            <span class="hint">Chạm để xem nghĩa</span>
+            <span class="topic-tag" id="f-topic"></span>
+          </span>
+          <span class="face back">
+            <span class="lvl-badge" id="b-lvl"></span>
+            <span class="art" id="b-art"></span>
+            <span class="vi" id="b-vi"></span>
+            <span class="ex" id="b-ex"></span>
+            <span class="ex-vi" id="b-exvi"></span>
+          </span>
+        </button>
+      </div>
+      <div class="ctrl" style="margin-bottom:12px">
+        <button class="btn ghost" id="say">🔊 Nghe từ</button>
+        <button class="btn ghost" id="say2">🔊 Nghe ví dụ</button>
+      </div>
+      <div class="ctrl">
+        <button class="btn ghost" id="no">Chưa thuộc</button>
+        <button class="btn accent" id="yes">Đã thuộc ✓</button>
+      </div>
+      <div class="nav-row"><button class="pill" id="prev" aria-label="Thẻ trước">← Trước</button><span id="count"></span><button class="pill" id="next" aria-label="Thẻ sau">Sau →</button></div>
+      <p style="text-align:center;margin-top:16px"><button class="pill" id="shuffle">Xáo trộn</button></p>
+    </div>
+    <aside class="side" aria-label="Tiến độ theo trình độ">
+      <h3>Tiến độ của bạn</h3><p>Đánh dấu "Đã thuộc" để theo dõi. Phím: Space lật · ← → chuyển thẻ.</p>
+      <div id="lvlstats"></div>
+      <div class="callout" style="margin-top:20px"><b>Mẹo:</b> học danh từ cùng mạo từ, ví dụ <i>der Tisch</i>, không học riêng <i>Tisch</i>.</div>
+    </aside>
+  </div>
+
+  <div id="v-list" class="vlist" hidden></div>
+  <p class="empty" id="empty" hidden>Không có từ nào khớp bộ lọc.</p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script><script src="js/common.js"></script><script type="module" src="js/fb.js"></script><script src="js/flashcards.js"></script>
+</body>
+</html>
